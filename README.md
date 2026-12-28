@@ -5,7 +5,7 @@ Studio417 회사 홈페이지(GitHub Pages, `main`에 올리면 바로 반영).
 - `index.html`: 홈(영어, 기본)
 - `ko/`: 한국어 홈과 처리방침. 문구를 바꾸면 두 언어를 함께 고친다.
 - `delete/`, `ko/delete/`: 세 앱의 계정·데이터 삭제 안내(`#money`, `#nest`, `#baby`).
-- `moneybook/terms/`, `ko/moneybook/terms/`: 머니북 이용약관.
+- `terms/`, `ko/terms/`: 모든 앱에 함께 적용되는 이용약관. 앱 이름 없이 쓴다. 고칠 때는 두 언어를 함께 고치고 시행일도 바꾼다.
 - `moneybook/`, `password-nest/`, `baby-vaccine-book/`와 `ko/` 아래 같은 폴더의 나머지 주소는 통합 페이지로 넘기기만 한다.
 - 옛 사이트(moneybookplus.com, password-nest-site, baby-vaccine-book.web.app)는 배포된 앱과 스토어가 쓰므로 지우지 않는다. password-nest-site의 `share.json`은 앱이 읽는다.
 - `support/`, `ko/support/`: 세 앱 통합 고객 지원(`#money`, `#nest`, `#baby`). 도움말은 여기만 고친다. 앱별 `moneybook/`, `password-nest/`, `baby-vaccine-book/` 첫 주소는 이 페이지로 넘긴다.
