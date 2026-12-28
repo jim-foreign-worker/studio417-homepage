@@ -6,10 +6,12 @@ Studio417 회사 홈페이지(GitHub Pages, `main`에 올리면 바로 반영).
 - `ko/`: 한국어 홈과 처리방침. 문구를 바꾸면 두 언어를 함께 고친다.
 - `delete/`, `ko/delete/`: 세 앱의 계정·데이터 삭제 안내(`#money`, `#nest`, `#baby`).
 - `terms/`, `ko/terms/`: 모든 앱에 함께 적용되는 이용약관. 앱 이름 없이 쓴다. 고칠 때는 두 언어를 함께 고치고 시행일도 바꾼다.
-- `moneybook/`, `password-nest/`, `baby-vaccine-book/`와 `ko/` 아래 같은 폴더의 나머지 주소는 통합 페이지로 넘기기만 한다.
+- `moneybook/`, `password-nest/`, `baby-vaccine-book/`와 `ko/` 아래 같은 폴더의 나머지 주소(첫 주소, `delete/`, `terms/`)는 통합 페이지로 넘기기만 한다.
 - 옛 사이트(moneybookplus.com, password-nest-site, baby-vaccine-book.web.app)는 배포된 앱과 스토어가 쓰므로 지우지 않는다. password-nest-site의 `share.json`은 앱이 읽는다.
 - `support/`, `ko/support/`: 세 앱 통합 고객 지원(`#money`, `#nest`, `#baby`). 도움말은 여기만 고친다. 앱별 `moneybook/`, `password-nest/`, `baby-vaccine-book/` 첫 주소는 이 페이지로 넘긴다.
-- `privacy/`, `ko/privacy/`: 모든 앱과 홈페이지에 함께 적용되는 처리방침. 앱 이름 없이 기능별로 쓴다. 고칠 때는 두 언어를 함께 고치고 시행일도 바꾼다. `privacy.html`과 앱별 `privacy/` 주소는 이 페이지로 넘긴다.
+- `moneybook/privacy/`, `password-nest/privacy/`, `baby-vaccine-book/privacy/`와 `ko/` 아래 같은 주소: 앱별 처리방침. 고칠 때는 두 언어를 함께 고치고 시행일도 바꾼다.
+- `_policy/`: 앱별 처리방침 맨 아래에 들어가는 공통 사항. `common.ko.html`, `common.en.html`을 고친 뒤 `python3 _policy/apply.py`를 실행한다. 여기에는 특정 앱을 쓰지 않는다.
+- `privacy/`, `ko/privacy/`: 앱별 처리방침으로 가는 목록. `privacy.html`은 이 페이지로 넘긴다.
 - `404.html`: 없는 주소
 - `CNAME`: 도메인. 지우면 studio417.com 연결이 끊긴다.
 
