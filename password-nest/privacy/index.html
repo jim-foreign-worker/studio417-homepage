@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Password Nest</title>
+<meta name="description" content="Password Nest: privacy policy.">
+<link rel="canonical" href="https://studio417.com/password-nest/privacy/">
+<link rel="alternate" hreflang="en" href="https://studio417.com/password-nest/privacy/">
+<link rel="alternate" hreflang="ko" href="https://studio417.com/ko/password-nest/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://studio417.com/password-nest/privacy/">
+<meta property="og:title" content="Privacy policy | Password Nest">
+<meta property="og:image" content="https://studio417.com/img/og.png">
+<link rel="icon" href="/img/symbol.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--blue:#1c5fae;--ink:#14243a;--sky:#49c2f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-wrap:anywhere;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2{font-family:"Archivo Black","Pretendard Variable",sans-serif;font-weight:400;line-height:1.16;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}
+h2{font-size:clamp(32px,4.4vw,50px)}
+p{margin:0}
+.band{padding-inline:max(20px,calc((100vw - 1160px)/2))}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:12px}
+header>a:first-child{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--blue)}
+header img{height:38px}
+footer{background:#0b2443;color:#dbe7f5;padding-block:28px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.lang{padding:10px 0;font-weight:600;text-decoration:none}
+.top{background:#123b4a;color:#fff;padding-block:clamp(32px,5vw,56px) 0}
+.top>p{display:flex;align-items:center;gap:12px;font-weight:700}
+.top img{width:48px;border-radius:12px}
+.top h1{font-size:clamp(30px,4.2vw,46px);margin:16px 0 24px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a{padding:12px 0;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}
+.top nav a[aria-current]{border-color:#f3c56b}
+article{padding-block:clamp(28px,4vw,48px) 72px}
+article>*{max-width:44em}
+article h2{font-size:28px;margin:36px 0 14px}
+article h3{font-size:20px;line-height:1.4;margin:32px 0 8px}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 16px;padding-left:1.4em}
+article li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="band"><a href="/"><img src="/img/symbol.svg" alt="">Studio417</a><a class="lang" href="/ko/password-nest/privacy/" lang="ko" hreflang="ko">한국어</a></header>
+<main>
+<div class="top band">
+  <p><img src="/img/i-nest.png" alt="">Password Nest</p>
+  <h1>Privacy policy</h1>
+  <nav><a href="/password-nest/">Help</a><a href="/password-nest/privacy/" aria-current="page">Privacy policy</a><a href="/password-nest/delete/">Delete data</a></nav>
+</div>
+<article class="band">
+<p>Effective: December 25, 2026</p>
+<p>Unless you use sharing groups, Password Nest ("the app") does not collect personal information. If you turn sharing groups on, the minimum needed to run them is kept on a server run by the developer (see 4). Sharing groups are available from version 1.1.0.</p>
+<ol>
+<li><strong>What we collect:</strong> nothing, unless you turn on sharing groups. There is no sign-up and no advertising, analytics or crash-reporting SDK. The developer's server is used only for sharing groups and is not contacted otherwise. The app uses the network in three cases only: once you agree to sharing groups, to reach the sharing server (see 4); when you turn on sync, to reach your own iCloud or Google Drive; and, while "Download website icons" is on (on by default; you can turn it off in Settings), to fetch the icon file (favicon) of a saved site that is not on the app's built-in list, directly from that site. Like any web visit, that site can see your device's IP address, and your network (ISP, DNS) can see which site names are contacted; no usernames, passwords or other vault contents are sent to it, and no developer or third-party service is involved. Fetched icons stay on your device and are deleted when you turn the setting off.</li>
+<li><strong>What stays on your device:</strong> the logins you enter (site addresses, usernames, passwords, the account you use for social logins, OTP secrets, notes, tags) are stored only on your device (except what you sync or put in a sharing group, see 3 and 4), encrypted with a key derived from your master password (Argon2id, XChaCha20-Poly1305). The master password is never stored; nobody, including the developer, can open your vault or recover a forgotten master password. App data is excluded from iCloud and Google cloud backups.</li>
+<li><strong>Sync (optional):</strong> when you turn it on, an encrypted copy of your vault is stored in your own iCloud (Apple devices) or in the app's hidden folder of your Google Drive (drive.appdata scope only) and matched with your other devices. It is encrypted on your device with your master password, so Apple, Google and the developer cannot read it; only item ids, modification times and deletion flags are in plain form. You can turn sync off at any time and revoke Google access in your Google account settings.</li>
+<li><strong>Sharing groups (optional):</strong> off until you read the notice and agree. Group names, member names and the logins you put in a group are encrypted on your device; only members hold the keys, so neither the developer nor the hosting company can read them. The server keeps a random account number and public keys, your groups and roles, the number and size of logins and when they changed, and receives your IP address when you connect. We do not ask for your name, email or phone number. This is used only to run sharing and prevent abuse, never for ads or analytics. Your membership record is erased 90 days after you leave a group; when a group is deleted, its logins are erased at once and the rest after 90 days; unused invites are erased 7 days after they expire. After leaving all groups you can erase your membership records with "Delete my sharing data" in the app, or write to us (see 11) if you no longer have the app; in groups run by others, your past entries (account number, encrypted name) and the logins you added stay until that group is deleted. Members can see what you put in a group, and removing a member cannot take back what they already saw. The camera is used only to scan invite QR codes; no images are stored or sent.</li>
+<li><strong>Biometrics:</strong> Face ID, Touch ID, fingerprint and Windows Hello are handled by the operating system. The app never receives face or fingerprint data, only whether authentication succeeded.</li>
+<li><strong>Backup and export files:</strong> created only when you choose to, at a location you pick. Backups are encrypted. CSV and Excel exports are not encrypted; the app warns you before saving them.</li>
+<li><strong>Clipboard:</strong> copied passwords are cleared after 60 seconds and, where the OS allows, kept out of clipboard history and cross-device clipboard sharing.</li>
+<li><strong>Third parties:</strong> we do not give your data to anyone. With sync on, encrypted files are kept in your own iCloud or Google Drive. Sharing group data is hosted for us by Cloudflare, Inc. (USA) and may be stored outside your country; logins are only ever stored encrypted.</li>
+<li><strong>Children:</strong> the app is not directed at children and does not ask for age. Unless sharing groups are used, no personal information is collected from anyone.</li>
+<li><strong>Changes:</strong> announced in an app update and on this page. If we ever need new information, you will be told and asked for consent before that feature is turned on.</li>
+<li><strong>Contact:</strong> <a href="mailto:studio417developer@gmail.com">studio417developer@gmail.com</a></li>
+</ol>
+</article>
+</main>
+<footer class="band"><span>Studio417</span><span>© 2026 Studio417</span></footer>
+</body>
+</html>
