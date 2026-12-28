@@ -1,3 +1,10 @@
 # studio417.com
 
-studio417.com 으로 들어오면 https://moneybookplus.com/ 으로 넘겨준다(GitHub Pages).
+Studio417 회사 홈페이지(GitHub Pages, `main`에 올리면 바로 반영).
+
+- `index.html`: 홈
+- `privacy.html`: 앱별 개인정보 처리방침과 지원 링크. 앱에서는 `#money`, `#nest`, `#baby`로 연결한다.
+- `404.html`: 없는 주소
+- `CNAME`: 도메인. 지우면 studio417.com 연결이 끊긴다.
+
+표시하는 이메일은 studio417developer@gmail.com으로 통일한다.
