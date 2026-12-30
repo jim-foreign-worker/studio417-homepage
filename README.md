@@ -13,6 +13,7 @@ Studio417 회사 홈페이지(GitHub Pages, `main`에 올리면 바로 반영).
 - `_policy/`: 앱별 처리방침 맨 아래에 들어가는 공통 사항. `common.ko.html`, `common.en.html`을 고친 뒤 `python3 _policy/apply.py`를 실행한다. 여기에는 특정 앱을 쓰지 않는다.
 - `privacy/`, `ko/privacy/`: 앱별 처리방침으로 가는 목록. `privacy.html`은 이 페이지로 넘긴다.
 - `app/<앱>.json`: 배포된 앱이 읽는 업데이트 안내 파일. `latest`는 스토어에 실제로 나온 뒤에 올리고, `minimum`(강제 업데이트)은 매번 사용자 허가를 받는다. 지우거나 옮기지 않는다.
+- `contact/`, `ko/contact/`: 문의 페이지. 앱이 `?app=&platform=&v=&lang=`을 붙여 연다. 배포된 앱이 쓰므로 주소를 바꾸지 않는다. 문의 방법과 보내면 안 되는 정보는 여기, 자주 묻는 질문은 `support/`에 둔다.
 - `404.html`: 없는 주소
 - `CNAME`: 도메인. 지우면 studio417.com 연결이 끊긴다.
 
