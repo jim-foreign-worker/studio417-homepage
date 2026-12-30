@@ -3,15 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
+<script>
+// 예전 앱이 여는 ?app= 주소를 앱별 문의 페이지로 넘긴다. 아래에 적은 세 앱으로만 넘기고, 정한 형식의 값만 함께 보낸다.
+(function () {
+  var q = new URLSearchParams(location.search);
+  function pick(key, pattern) { var v = q.get(key) || ''; return pattern.test(v) ? v : ''; }
+  var platform = pick('platform', /^(ios|android|macos|windows)$/);
+  var v = pick('v', /^\d{1,4}(\.\d{1,4}){1,3}$/);
+  var lang = pick('lang', /^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8}){0,2}$/);
+  var kept = new URLSearchParams();
+  [['platform', platform], ['v', v], ['lang', lang]].forEach(function (p) { if (p[1]) kept.set(p[0], p[1]); });
+  kept = kept.toString() ? '?' + kept : '';
+  var app = pick('app', /^(moneybook|password-nest|baby-vaccine-book)$/);
+  if (app) location.replace('/' + app + '/contact/' + kept);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact us | Studio417</title>
-<meta name="description" content="How to contact Studio417 about MoneyBook Plus, Password Nest and Baby Vaccine Book.">
+<meta name="description" content="How to contact Studio417 about each app.">
 <link rel="canonical" href="https://studio417.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio417">
+<meta property="og:title" content="Contact us | Studio417">
+<meta property="og:description" content="Privacy policies, data deletion and support for Studio417 apps.">
+<meta property="og:url" content="https://studio417.com/contact/">
+<meta property="og:image" content="https://studio417.com/img/og.png">
 <link rel="alternate" hreflang="en" href="https://studio417.com/contact/">
 <link rel="alternate" hreflang="ko" href="https://studio417.com/ko/contact/">
 <link rel="alternate" hreflang="x-default" href="https://studio417.com/contact/">
-<meta property="og:title" content="Contact us | Studio417">
-<meta property="og:image" content="https://studio417.com/img/og.png">
 <link rel="icon" href="/img/symbol.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -30,94 +49,49 @@ p{margin:0}
 header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:12px}
 header>a:first-child{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--blue)}
 header img{height:38px}
+.docs{padding-block:clamp(48px,6vw,84px)}
+.grid article{scroll-margin-top:16px}
+.docs>p{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.grid article{display:flex;flex-direction:column;border-radius:20px;padding:22px;background:var(--c);color:var(--t)}
+.grid h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:21px;line-height:1.3}
+.grid h2 img{width:48px;border-radius:12px;box-shadow:0 0 0 2px #ffffff59}
+.grid ul{list-style:none;margin:0 0 18px;padding:0}
+.grid li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-weight:700;line-height:1.35;text-decoration:none}
+.grid li a::after{content:"→"}
+.grid li a:hover span{text-decoration:underline}
+.grid small{display:block;font-size:14px;font-weight:500}
+.grid article>p{margin-top:auto;font-size:15px}
+.d-money{--c:#ce1130;--t:#fff}.d-nest{--c:#123b4a;--t:#fff}.d-baby{--c:#ffd84a;--t:#2b211a}
 footer{background:#0b2443;color:#dbe7f5;padding-block:28px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.docs h1{font-size:clamp(32px,4.4vw,50px)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .lang{padding:10px 0;font-weight:600;text-decoration:none}
-.top{background:var(--blue);color:#fff;padding-block:clamp(32px,5vw,56px) 0}
-.top>p{display:flex;align-items:center;gap:12px;font-weight:700}
-.top img{width:48px;border-radius:12px}
-.top h1{font-size:clamp(30px,4.2vw,46px);margin:16px 0 24px}
-.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
-.top nav a{padding:12px 0;text-decoration:none;font-weight:600;border-bottom:4px solid transparent}
-.top>p{font-weight:500;display:block;max-width:40em}
-.top .mail{font-size:20px;font-weight:700;margin:16px 0 6px}
-.top nav{margin-top:20px}
-article{padding-block:clamp(28px,4vw,48px) 72px}
-article>*{max-width:44em}
-article h2{font-size:28px;margin:36px 0 14px}
-article h3{font-size:20px;line-height:1.4;margin:32px 0 8px}
-article p{margin:0 0 16px}
-article ul,article ol{margin:0 0 16px;padding-left:1.4em}
-article li{margin-bottom:10px}
-article section{max-width:none;padding-top:28px;margin-top:28px;border-top:1px solid #cdd8e4}
-article section:first-child{border:0;margin:0;padding:0}
-article section>*{max-width:44em}
-article h2{display:flex;align-items:center;gap:14px;margin:0 0 18px}
-article h2 img{width:48px;border-radius:12px}
-article .more{display:flex;flex-wrap:wrap;gap:0 24px;margin:24px 0 0;font-weight:600}
-article .more a{padding:10px 0}
-[hidden]{display:none!important}
-#info{margin-top:20px}
-#info pre{font:inherit;font-weight:600;white-space:pre-wrap;margin:8px 0 0}
-.top{padding-bottom:20px}
 </style>
 </head>
 <body>
 <header class="band"><a href="/"><img src="/img/symbol.svg" alt="">Studio417</a><a class="lang" href="/ko/contact/" lang="ko" hreflang="ko">한국어</a></header>
 <main>
-<div class="top band">
+<section class="docs band">
   <h1>Contact us</h1>
-  <p>Send us an email. The person who makes the apps reads it. You can write in English or Korean.</p>
+  <p>Choose the app you use.</p>
   <p class="mail"><a href="mailto:studio417developer@gmail.com">studio417developer@gmail.com</a></p>
-  <div id="info" hidden><p>These details about your app are filled in when you tap the address above. If they are missing from your email, please copy them in.</p><pre></pre></div>
-  <nav><a href="#money">MoneyBook Plus</a><a href="#nest">Password Nest</a><a href="#baby">Baby Vaccine Book</a></nav>
-</div>
-<article class="band">
-<section id="money">
-<h2><img src="/img/i-money.png" alt="">MoneyBook Plus</h2>
-<p>Please cover card numbers and account numbers in your message and in any screenshots.</p>
-<p class="more"><a href="/support/#money">Common questions</a><a href="/moneybook/privacy/">Privacy policy</a><a href="/delete/#money">Delete data</a></p>
+  <div class="grid">
+    <article class="d-money" id="money">
+      <h2><img src="/img/i-money.png" alt="">MoneyBook Plus</h2>
+      <ul><li><a href="/moneybook/contact/"><span>Contact us</span></a></li></ul>
+    </article>
+    <article class="d-nest" id="nest">
+      <h2><img src="/img/i-nest.png" alt="">Password Nest</h2>
+      <ul><li><a href="/password-nest/contact/"><span>Contact us</span></a></li></ul>
+    </article>
+    <article class="d-baby" id="baby">
+      <h2><img src="/img/i-baby.png" alt="">Baby Vaccine Book</h2>
+      <ul><li><a href="/baby-vaccine-book/contact/"><span>Contact us</span></a></li></ul>
+    </article>
+  </div>
 </section>
-<section id="nest">
-<h2><img src="/img/i-nest.png" alt="">Password Nest</h2>
-<p>Never send passwords, your master password, OTP secrets or backup files. We will never ask for them.</p>
-<p>We cannot look up or reset your master password. It is not stored anywhere.</p>
-<p class="more"><a href="/support/#nest">Common questions</a><a href="/password-nest/privacy/">Privacy policy</a><a href="/delete/#nest">Delete data</a></p>
-</section>
-<section id="baby">
-<h2><img src="/img/i-baby.png" alt="">Baby Vaccine Book</h2>
-<p>Please don’t send your child’s name, resident registration number or photos of vaccination certificates.</p>
-<p>We cannot give advice about vaccination. Ask your clinic or the Korea Disease Control and Prevention Agency (call 1339 in Korea).</p>
-<p class="more"><a href="/support/#baby">Common questions</a><a href="/baby-vaccine-book/privacy/">Privacy policy</a><a href="/delete/#baby">Delete data</a></p>
-</section>
-</article>
 </main>
 <footer class="band"><span>Studio417</span><span>© 2026 Studio417</span></footer>
-<script>
-// 앱이 주소에 붙인 값을 메일에 채운다. 정한 형식의 값만 쓰고 나머지는 버린다. 값은 textContent와 encodeURIComponent로만 넣는다.
-(function () {
-  var L = {"app": "App", "platform": "Device", "v": "Version", "lang": "Language", "msg": "Message", "sub": "Question about ", "names": {"moneybook": "MoneyBook Plus", "password-nest": "Password Nest", "baby-vaccine-book": "Baby Vaccine Book"}, "ids": {"moneybook": "money", "password-nest": "nest", "baby-vaccine-book": "baby"}};
-  var q = new URLSearchParams(location.search);
-  function pick(key, pattern) { var v = q.get(key) || ''; return pattern.test(v) ? v : ''; }
-  var app = pick('app', /^(moneybook|password-nest|baby-vaccine-book)$/);
-  var platform = pick('platform', /^(ios|android|macos|windows)$/);
-  var v = pick('v', /^\d{1,4}(\.\d{1,4}){1,3}$/);
-  var lang = pick('lang', /^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8}){0,2}$/);
-  var kept = new URLSearchParams();
-  [['app', app], ['platform', platform], ['v', v], ['lang', lang]].forEach(function (p) { if (p[1]) kept.set(p[0], p[1]); });
-  var other = document.querySelector('header .lang');
-  if (kept.toString()) other.href = other.getAttribute('href') + '?' + kept;
-  if (!app) return;
-  document.querySelectorAll('article section').forEach(function (s) { s.hidden = s.id !== L.ids[app]; });
-  document.querySelector('.top nav').hidden = true;
-  var lines = [L.app + ': ' + L.names[app]];
-  if (platform) lines.push(L.platform + ': ' + { ios: 'iPhone/iPad', android: 'Android', macos: 'Mac', windows: 'Windows' }[platform]);
-  if (v) lines.push(L.v + ': ' + v);
-  if (lang) lines.push(L.lang + ': ' + lang);
-  document.querySelector('.mail a').href = 'mailto:studio417developer@gmail.com?subject=' + encodeURIComponent(L.sub + L.names[app]) +
-    '&body=' + encodeURIComponent(L.msg + ':\r\n\r\n\r\n\r\n---\r\n' + lines.join('\r\n'));
-  document.querySelector('#info pre').textContent = lines.join('\n');
-  document.getElementById('info').hidden = false;
-})();
-</script>
 </body>
 </html>
